@@ -3,6 +3,7 @@
 > **Big Data Analysis 2026/2027 · NOVA IMS**
 > 
 > Group U · Afonso Fonseca | David Morais | Jaime Abreu | Martinho Abreu | Pedro Jorge
+> 
 > Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
 
 ## The idea in one paragraph
