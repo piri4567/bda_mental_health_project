@@ -1,9 +1,6 @@
-# Social-Media Wellbeing Monitor - a Spark prototype
+# Social-Media Wellbeing Monitor — a Spark prototype
 
-> **Big Data Analysis 2026/2027 · NOVA IMS** · Group U
-> 
-> Afonso Fonseca | David Morais | Jaime Abreu | Martinho Abreu | Pedro Jorge
-> 
+> **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GX` · [add member names]
 > Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
 
 ## The idea in one paragraph
@@ -16,11 +13,11 @@ and alerts are only useful if they arrive while the conversation is happening. T
 
 | Notebook | Spark component | What it does |
 |---|---|---|
-| [`GU_01_data_engineering_eda.ipynb`](GU_01_data_engineering_eda.ipynb) | DataFrames, SparkSQL, data pipelines | Explicit schemas, text cleaning, data-quality diagnosis, repair of corrupted account IDs, weighted edge/vertex tables, SQL exploration, Parquet hand-off |
-| [`GU_02_text_mining_mllib.ipynb`](GU_02_text_mining_mllib.ipynb) | **MLlib** | TF-IDF + logistic regression pipeline for 6 emotions, tuning with `TrainValidationSplit`, Naive Bayes baseline, "is it just length?" robustness check, explainability, LDA topic model |
-| [`GU_03_graph_graphframes.ipynb`](GU_03_graph_graphframes.ipynb) | **GraphFrames** | Degrees, PageRank, connected components, motif finding (reciprocity), label propagation, outreach shortlist |
-| [`GU_04_streaming_bonus.ipynb`](GU_04_streaming_bonus.ipynb) | **Structured Streaming** (bonus) | Replays held-out posts as a live feed; scores them with the saved MLlib model; stateful 10-minute window counts; throughput stats |
-| [`GU_utils.py`](GU_utils.py) | shared code | Text-cleaning function reused for training (batch) and serving (streaming) |
+| [`GX_01_data_engineering_eda.ipynb`](GX_01_data_engineering_eda.ipynb) | DataFrames, SparkSQL, data pipelines | Explicit schemas, text cleaning, data-quality diagnosis, repair of corrupted account IDs, weighted edge/vertex tables, SQL exploration, Parquet hand-off |
+| [`GX_02_text_mining_mllib.ipynb`](GX_02_text_mining_mllib.ipynb) | **MLlib** | TF-IDF + logistic regression pipeline for 6 emotions, tuning with `TrainValidationSplit`, Naive Bayes baseline, "is it just length?" robustness check, explainability, LDA topic model |
+| [`GX_03_graph_graphframes.ipynb`](GX_03_graph_graphframes.ipynb) | **GraphFrames** | Degrees, PageRank, connected components, motif finding (reciprocity), label propagation, outreach shortlist |
+| [`GX_04_streaming_bonus.ipynb`](GX_04_streaming_bonus.ipynb) | **Structured Streaming** (bonus) | Replays held-out posts as a live feed; scores them with the saved MLlib model; stateful 10-minute window counts; throughput stats |
+| [`GX_utils.py`](GX_utils.py) | shared code | Text-cleaning function reused for training (batch) and serving (streaming) |
 
 ## Headline findings
 
@@ -46,7 +43,7 @@ The two datasets share no identifiers, so they are analysed side by side rather 
 ## How to run (Databricks Free Edition)
 
 1. In Catalog, create the Volume `/Volumes/workspace/default/bda_project/` and upload `mental_health.csv` and `twitter_graph.csv`.
-2. Import the four notebooks **and `GU_utils.py` into the same workspace folder**.
+2. Import the four notebooks **and `GX_utils.py` into the same workspace folder**.
 3. Run the notebooks in order **01 → 02 → 03 → 04** (each reads what the previous one wrote to `…/outputs`).
 4. If your Volume path differs, change `BASE` in each notebook's setup cell.
 
@@ -70,11 +67,11 @@ Apache Spark / PySpark (DataFrames, SparkSQL, MLlib, Structured Streaming) · Gr
 ## Repository layout
 
 ```
-├── GU_01_data_engineering_eda.ipynb
-├── GU_02_text_mining_mllib.ipynb
-├── GU_03_graph_graphframes.ipynb
-├── GU_04_streaming_bonus.ipynb
-├── GU_utils.py
-├── GU_presentation.pdf        # management presentation (NOVA IMS template)
+├── GX_01_data_engineering_eda.ipynb
+├── GX_02_text_mining_mllib.ipynb
+├── GX_03_graph_graphframes.ipynb
+├── GX_04_streaming_bonus.ipynb
+├── GX_utils.py
+├── GX_presentation.pdf        # management presentation (NOVA IMS template)
 └── README.md
 ```
