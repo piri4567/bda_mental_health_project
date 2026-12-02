@@ -1,0 +1,77 @@
+# Social-Media Wellbeing Monitor — a Spark prototype
+
+> **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GX` · [add member names]
+> Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
+
+## The idea in one paragraph
+
+A social platform wants to (1) spot posts that express **emotional distress** and (2) understand **who is influential** in its interaction network, so support resources reach people faster.
+Both problems are big-data problems in different ways: text has to be cleaned and turned into numbers at scale, graphs need iterative algorithms that explode on a single machine,
+and alerts are only useful if they arrive while the conversation is happening. This project shows how **one engine (Spark)** handles all three.
+
+## What's inside
+
+| Notebook | Spark component | What it does |
+|---|---|---|
+| [`GX_01_data_engineering_eda.ipynb`](GX_01_data_engineering_eda.ipynb) | DataFrames, SparkSQL, data pipelines | Explicit schemas, text cleaning, data-quality diagnosis, repair of corrupted account IDs, weighted edge/vertex tables, SQL exploration, Parquet hand-off |
+| [`GX_02_text_mining_mllib.ipynb`](GX_02_text_mining_mllib.ipynb) | **MLlib** | TF-IDF + logistic regression pipeline for 6 emotions, tuning with `TrainValidationSplit`, Naive Bayes baseline, "is it just length?" robustness check, explainability, LDA topic model |
+| [`GX_03_graph_graphframes.ipynb`](GX_03_graph_graphframes.ipynb) | **GraphFrames** | Degrees, PageRank, connected components, motif finding (reciprocity), label propagation, outreach shortlist |
+| [`GX_04_streaming_bonus.ipynb`](GX_04_streaming_bonus.ipynb) | **Structured Streaming** (bonus) | Replays held-out posts as a live feed; scores them with the saved MLlib model; stateful 10-minute window counts; throughput stats |
+| [`GX_utils.py`](GX_utils.py) | shared code | Text-cleaning function reused for training (batch) and serving (streaming) |
+
+## Headline findings
+
+* **Distress detection works on this data:** ~94% accuracy over 6 emotions; as a binary "distress alert" the model catches ~94% of distress posts with ~98% precision.
+* **…but read it as an upper bound.** Many posts literally name their emotion ("sad", "angry"), and the Depression class comes from a different writing context (posts ~6× longer).
+  On short posts, Depression recall drops to ~37%. Validate on the client's own data before deployment.
+* **Followers ≠ influence:** only 8 of the top 100 accounts by followers are also in the top 100 by PageRank.
+* **The network is a hub-and-spoke broadcast structure:** ~62% of accounts sit in one giant component; only 3.5% of interactions are reciprocated.
+* **Same model, batch or live:** streamed predictions reach the same accuracy as the batch evaluation; 99% of high-confidence alerts were true distress posts.
+
+## Data
+
+Datasets come from the course (Topic 1, *Text Mining on Mental Health*) and are **not included** in this repository.
+
+| File | Content |
+|---|---|
+| `mental_health.csv` | ~43k social-media posts labelled Positive / Neutral / Anger / Depression / Sadness / Anxiety |
+| `twitter_graph.csv` | ~549k directed Twitter/X interactions with account attributes |
+
+Data-quality notes handled in notebook 01: account IDs stored in scientific notation (precision lost upstream), repeated interactions, missing profiles, and a `verified` flag that is always `False`.
+The two datasets share no identifiers, so they are analysed side by side rather than joined.
+
+## How to run (Databricks Free Edition)
+
+1. In Catalog, create the Volume `/Volumes/workspace/default/bda_project/` and upload `mental_health.csv` and `twitter_graph.csv`.
+2. Import the four notebooks **and `GX_utils.py` into the same workspace folder**.
+3. Run the notebooks in order **01 → 02 → 03 → 04** (each reads what the previous one wrote to `…/outputs`).
+4. If your Volume path differs, change `BASE` in each notebook's setup cell.
+
+The notebooks auto-detect the environment, so they also run on a local PySpark install (set the paths in the setup cell).
+For notebook 03 locally you additionally need the GraphFrames JAR, e.g. `pyspark --packages graphframes:graphframes:<version matching your Spark>`.
+
+## Honest limitations
+
+* **GraphFrames engine:** notebook 03 tries native GraphFrames first and falls back to an equivalent DataFrame implementation, printing which engine produced each result.
+  Label propagation and triangle count exist only in GraphFrames.
+* **Streaming is simulated:** held-out posts are replayed from files with synthetic timestamps; in production only the source (`readStream`) would change (Kafka, Event Hubs, …).
+  It uses `trigger(availableNow=True)`, the portable mode on serverless compute.
+* **Scale:** the sample fits on one laptop. Spark is justified by how the code scales (volume), how it mixes text, tables and graphs (variety),
+  and by streaming (velocity) — not by this file's size.
+* The text model's accuracy reflects keyword-labelled data (see notebook 02) and is not a clinical tool.
+
+## Tech stack
+
+Apache Spark / PySpark (DataFrames, SparkSQL, MLlib, Structured Streaming) · GraphFrames · Databricks · Python · matplotlib
+
+## Repository layout
+
+```
+├── GX_01_data_engineering_eda.ipynb
+├── GX_02_text_mining_mllib.ipynb
+├── GX_03_graph_graphframes.ipynb
+├── GX_04_streaming_bonus.ipynb
+├── GX_utils.py
+├── GX_presentation.pdf        # management presentation (NOVA IMS template)
+└── README.md
+```
