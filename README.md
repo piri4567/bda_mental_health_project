@@ -1,1 +1,0 @@
-# bda_mental_health_project
