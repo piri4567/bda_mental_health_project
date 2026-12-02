@@ -1,4 +1,4 @@
-# Social-Media Wellbeing Monitor — a Spark prototype
+# Social-Media Wellbeing Monitor - a Spark prototype
 
 > **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GX` · [add member names]
 > Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
