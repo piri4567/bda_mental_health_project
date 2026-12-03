@@ -1,4 +1,4 @@
-# Social-Media Wellbeing Monitor — a Spark prototype
+# Social-Media Wellbeing Monitor - a Spark prototype
 
 > **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GU` · [add member names]
 > Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
@@ -57,7 +57,7 @@ For notebook 03 locally you additionally need the GraphFrames JAR, e.g. `pyspark
 * **Streaming is simulated:** held-out posts are replayed from files with synthetic timestamps; in production only the source (`readStream`) would change (Kafka, Event Hubs, …).
   It uses `trigger(availableNow=True)`, the portable mode on serverless compute.
 * **Scale:** the sample fits on one laptop. Spark is justified by how the code scales (volume), how it mixes text, tables and graphs (variety),
-  and by streaming (velocity) — not by this file's size.
+  and by streaming (velocity), not by this file's size.
 * The text model's accuracy reflects keyword-labelled data (see notebook 02) and is not a clinical tool.
 
 ## Tech stack
@@ -72,6 +72,6 @@ Apache Spark / PySpark (DataFrames, SparkSQL, MLlib, Structured Streaming) · Gr
 ├── GU_03_graph_graphframes.ipynb
 ├── GU_04_streaming_bonus.ipynb
 ├── GU_utils.py
-├── GU_presentation.pdf        # management presentation (NOVA IMS template)
+├── GU_presentation.pdf
 └── README.md
 ```
