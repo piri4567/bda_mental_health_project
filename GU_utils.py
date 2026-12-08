@@ -12,7 +12,8 @@ DISTRESS = ["Anxiety", "Depression", "Sadness"]
 def clean_posts(df, text_col="Text"):
     """Standardise raw post text. Pure column expressions -> works for batch AND streaming DataFrames."""
     t = F.lower(F.col(text_col))
-    t = F.regexp_replace(t, r"https?://\S+|www\.\S+", " ")      # URLs
+    t = F.regexp_replace(t, r"&[a-z0-9#]+;", " ")               # HTML entities (e.g. &amp;, &#x200b;)
+    t = F.regexp_replace(t, r"\bhttps?\S*|\bwww\.\S+", " ")     # URLs (including malformed httpst... links)
     t = F.regexp_replace(t, r"[^a-z' ]", " ")                   # keep letters/apostrophes
     t = F.regexp_replace(t, r"\s+", " ")                        # collapse whitespace
     return (df.withColumn("text_clean", F.trim(t))

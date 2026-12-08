@@ -1,6 +1,6 @@
-# Social-Media Wellbeing Monitor - a Spark prototype
+# Social-Media Wellbeing Monitor — a Spark prototype
 
-> **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GU` · [add member names]
+> **Big Data Analysis 2026/2027 · NOVA IMS** · Group `GU` · Afonso Fonseca (20241781), David Morais (20241759), Jaime Abreu (20241823), Martinho Abreu (20241687), Pedro Jorge (202418919)
 > Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
 
 ## The idea in one paragraph
@@ -15,18 +15,18 @@ and alerts are only useful if they arrive while the conversation is happening. T
 |---|---|---|
 | [`GU_01_data_engineering_eda.ipynb`](GU_01_data_engineering_eda.ipynb) | DataFrames, SparkSQL, data pipelines | Explicit schemas, text cleaning, data-quality diagnosis, repair of corrupted account IDs, weighted edge/vertex tables, SQL exploration, Parquet hand-off |
 | [`GU_02_text_mining_mllib.ipynb`](GU_02_text_mining_mllib.ipynb) | **MLlib** | TF-IDF + logistic regression pipeline for 6 emotions, tuning with `TrainValidationSplit`, Naive Bayes baseline, "is it just length?" robustness check, explainability, LDA topic model |
-| [`GU_03_graph_graphframes.ipynb`](GU_03_graph_graphframes.ipynb) | **GraphFrames** | Degrees, PageRank, connected components, motif finding (reciprocity), label propagation, outreach shortlist |
+| [`GU_03_graph_graphframes.ipynb`](GU_03_graph_graphframes.ipynb) | **GraphFrames** | Degrees (including weighted in-degree), PageRank, connected components, motif finding (reciprocity), label propagation, outreach shortlist |
 | [`GU_04_streaming_bonus.ipynb`](GU_04_streaming_bonus.ipynb) | **Structured Streaming** (bonus) | Replays held-out posts as a live feed; scores them with the saved MLlib model; stateful 10-minute window counts; throughput stats |
 | [`GU_utils.py`](GU_utils.py) | shared code | Text-cleaning function reused for training (batch) and serving (streaming) |
 
 ## Headline findings
 
-* **Distress detection works on this data:** ~94% accuracy over 6 emotions; as a binary "distress alert" the model catches ~94% of distress posts with ~98% precision.
+* **Distress detection works on this data:** 93.9% accuracy over 6 emotions; as a binary "distress alert" the model catches 93.5% of distress posts with 97.8% precision.
 * **…but read it as an upper bound.** Many posts literally name their emotion ("sad", "angry"), and the Depression class comes from a different writing context (posts ~6× longer).
-  On short posts, Depression recall drops to ~37%. Validate on the client's own data before deployment.
+  On short posts (< 40 words), Depression recall drops to 36.3%. Validate on the client's own data before deployment.
 * **Followers ≠ influence:** only 8 of the top 100 accounts by followers are also in the top 100 by PageRank.
-* **The network is a hub-and-spoke broadcast structure:** ~62% of accounts sit in one giant component; only 3.5% of interactions are reciprocated.
-* **Same model, batch or live:** streamed predictions reach the same accuracy as the batch evaluation; 99% of high-confidence alerts were true distress posts.
+* **The network is a hub-and-spoke broadcast structure:** 61.8% of accounts sit in one giant component; only 3.5% of interactions are reciprocated; Label Propagation identifies communities of up to 2,130 accounts.
+* **Same model, batch or live:** streamed predictions reach 93.8% accuracy (matching batch evaluation) at 149.6 posts/sec end-to-end; 99.1% of high-confidence alerts (735 of 742) were true distress posts.
 
 ## Data
 
@@ -52,12 +52,12 @@ For notebook 03 locally you additionally need the GraphFrames JAR, e.g. `pyspark
 
 ## Honest limitations
 
-* **GraphFrames engine:** notebook 03 tries native GraphFrames first and falls back to an equivalent DataFrame implementation, printing which engine produced each result.
-  Label propagation and triangle count exist only in GraphFrames.
+* **GraphFrames engine:** notebook 03 tries native GraphFrames first and falls back to an equivalent DataFrame implementation (including iterative Label Propagation) when Spark Connect / Serverless blocks GraphFrames extensions, printing which engine produced each result.
+  Triangle count exists only in GraphFrames and is skipped when unavailable.
 * **Streaming is simulated:** held-out posts are replayed from files with synthetic timestamps; in production only the source (`readStream`) would change (Kafka, Event Hubs, …).
   It uses `trigger(availableNow=True)`, the portable mode on serverless compute.
 * **Scale:** the sample fits on one laptop. Spark is justified by how the code scales (volume), how it mixes text, tables and graphs (variety),
-  and by streaming (velocity), not by this file's size.
+  and by streaming (velocity) — not by this file's size.
 * The text model's accuracy reflects keyword-labelled data (see notebook 02) and is not a clinical tool.
 
 ## Tech stack
@@ -72,6 +72,7 @@ Apache Spark / PySpark (DataFrames, SparkSQL, MLlib, Structured Streaming) · Gr
 ├── GU_03_graph_graphframes.ipynb
 ├── GU_04_streaming_bonus.ipynb
 ├── GU_utils.py
-├── GU_presentation.pdf
+├── GU_presentation.pdf        # management presentation (NOVA IMS template)
+├── GU_presentation_updated.pptx
 └── README.md
 ```
