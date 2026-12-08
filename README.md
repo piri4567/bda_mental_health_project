@@ -72,7 +72,6 @@ Apache Spark / PySpark (DataFrames, SparkSQL, MLlib, Structured Streaming) · Gr
 ├── GU_03_graph_graphframes.ipynb
 ├── GU_04_streaming_bonus.ipynb
 ├── GU_utils.py
-├── GU_presentation.pdf        # management presentation (NOVA IMS template)
-├── GU_presentation_updated.pptx
+├── GU_presentation.pdf
 └── README.md
 ```
