@@ -17,5 +17,5 @@ def clean_posts(df, text_col="Text"):
     t = F.regexp_replace(t, r"[^a-z' ]", " ")                   # keep letters/apostrophes
     t = F.regexp_replace(t, r"\s+", " ")                        # collapse whitespace
     return (df.withColumn("text_clean", F.trim(t))
-              .withColumn("n_chars", F.length("text_clean"))
+              .withColumn("n_chars", F.length("text_clean") == "", 0)       # split("") would return [""] -> 1 word
               .withColumn("n_words", F.size(F.split("text_clean", " "))))
