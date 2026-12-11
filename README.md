@@ -57,7 +57,7 @@ For notebook 03 locally you additionally need the GraphFrames JAR, e.g. `pyspark
 * **Streaming is simulated:** held-out posts are replayed from files with synthetic timestamps; in production only the source (`readStream`) would change (Kafka, Event Hubs, …).
   It uses `trigger(availableNow=True)`, the portable mode on serverless compute.
 * **Scale:** the sample fits on one laptop. Spark is justified by how the code scales (volume), how it mixes text, tables and graphs (variety),
-  and by streaming (velocity) — not by this file's size.
+  and by streaming (velocity) - not by this file's size.
 * The text model's accuracy reflects keyword-labelled data (see notebook 02) and is not a clinical tool.
 
 ## Tech stack
