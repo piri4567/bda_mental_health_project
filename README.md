@@ -1,7 +1,18 @@
-# Social-Media Wellbeing Monitor - a Spark prototype
+# Social-Media Wellbeing Monitor
 
-> **Big Data Analysis 2026/2027 · NOVA IMS** · Group `U` · Afonso Fonseca (20241781), David Morais (20241759), Jaime Abreu (20241823), Martinho Abreu (20241687), Pedro Jorge (202418919)
-> Consulting prototype built for an imaginary client by *BigDataCompany*, using **Apache Spark / PySpark on Databricks**.
+A Big Data Analytics prototype developed using **Apache Spark / PySpark on Databricks**, designed to monitor emotional wellbeing on social media through text mining and network analysis.
+
+The project was developed for an imaginary client, *BigDataCompany*, as part of the **Big Data Analysis 2026/2027** course at **NOVA IMS**.
+
+### Group U
+
+| Team Member | Student Number |
+|---|---|
+| Afonso Fonseca | 20241781 |
+| David Morais | 20241759 |
+| Jaime Abreu | 20241823 |
+| Martinho Abreu | 20241687 |
+| Pedro Jorge | 202418919 |
 
 ## The idea in one paragraph
 
